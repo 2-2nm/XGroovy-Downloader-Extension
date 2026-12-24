@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "XGroovy Downloader",
+  "version": "1.5.0",
+  "description": "Download videos, photos and GIFs from xgroovy.com.",
+  "permissions": ["downloads", "activeTab", "storage", "webRequest"],
+  "host_permissions": ["<all_urls>"],
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": { "default_popup": "popup.html", "default_icon": "icons/icon48.png" },
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    { "matches": ["*://*.xgroovy.com/*"], "js": ["content.js"], "run_at": "document_idle" }
+  ]
+}
